@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block titulo %}Reporte de Inventario{% endblock %}
+
+{% block contenido %}
+<div class="container-fluid">
+    <h1 class="h3 mb-2 text-gray-800">Gráficos de Inventario</h1>
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Stock por Producto</h6>
+        </div>
+        <div class="card-body">
+            <div style="min-height: 400px; position: relative;">
+                <canvas id="myBarChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Usamos una función para envolver todo y que VS Code no se confunda
+    (function() {
+        const etiquetas = {{ nombres | tojson | safe }};
+        const datos = {{ valores | tojson | safe }};
+
+        const canvas = document.getElementById('myBarChart');
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: etiquetas,
+                datasets: [{
+                    label: 'Cantidad en Stock',
+                    data: datos,
+                    backgroundColor: '#4e73df',
+                    borderColor: '#4e73df',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    })();
+</script>
+{% endblock %}

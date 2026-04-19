@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block titulo %}Listado de Clientes{% endblock %}
+
+{% block contenido %}
+<div class="container-fluid">
+    <h3 class="h3 mb-4 text-gray-800">Listado de clientes</h3>
+    
+    <div class="mb-4">
+        <a href="{{ url_for('clientes.agregar_datos') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Agregar Cliente
+        </a>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+            Volver al Menú
+        </a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Acciones</th>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Dirección</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cliente in lista_clientes %}
+                        <tr>
+                            <td>
+                                <a href="{{ url_for('clientes.editar', codigo=cliente.CliCodigo) }}">Editar</a>
+                                <a href="{{ url_for('clientes.eliminar', codigo=cliente.CliCodigo) }}">Eliminar</a>
+                            </td>
+                            <td>{{ cliente.CliCodigo }}</td>
+                            <td>{{ cliente.CliNombre }}</td>
+                            <td>{{ cliente.CliApellido }}</td>
+                            <td>{{ cliente.CliCorreo }}</td>
+                            <td>{{ cliente.CliTelefono }}</td>
+                            <td>{{ cliente.CliDireccion }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

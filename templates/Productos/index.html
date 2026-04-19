@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block titulo %} Inventario de Productos {% endblock %}
+
+{% block contenido %}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Productos Almacenados</h1>
+    <a href="{{ url_for('productos.productos_agregar_datos') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+        <i class="fas fa-plus fa-sm text-white-50"></i> Nuevo Producto
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Listado General</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                        <th>Costo</th>
+                        <th>Stock</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for prod in lista_productos %}
+                    <tr>
+                        <td>{{ prod.codigo }}</td> 
+                        <td>{{ prod.nombre }}</td> 
+                        <td>{{ prod.descripcion }}</td>
+                        <td>L. {{ prod.precio }}</td>
+                        <td>L. {{ prod.costo }}</td>
+                        <td>
+                            {% if prod.stock <= 5 %}
+                                <span class="badge badge-danger">{{ prod.stock }}</span>
+                            {% else %}
+                                <span class="badge badge-success">{{ prod.stock }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <a href="{{ url_for('productos.productos_editar_datos', codigo=prod.id_producto) }}" class="btn btn-warning btn-circle btn-sm">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{{ url_for('productos.productos_eliminar', codigo=prod.id_producto) }}" 
+                               class="btn btn-danger btn-circle btn-sm" 
+                               onclick="return confirm('¿Seguro que desea eliminar este producto?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    $(document).ready(function() {
+        $('#dataTable').DataTable({
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+            }
+        });
+    });
+</script>
+{% endblock %}

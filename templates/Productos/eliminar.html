@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block titulo %} Eliminar Producto {% endblock %}
+
+{% block contenido %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-danger">¿Está seguro de eliminar este registro?</h1>
+
+    <div class="card border-left-danger shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-danger">Confirmar Eliminación</h6>
+        </div>
+        <div class="card-body">
+            <form action="{{ url_for('productos.productos_eliminar', codigo=producto.ProCodigo) }}" method="POST">
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>Código:</label>
+                            <input type="text" class="form-control" value="{{ producto.ProCodigo }}" disabled>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            <label>Nombre:</label>
+                            <input type="text" class="form-control" value="{{ producto.ProNombre }}" disabled>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción:</label>
+                    <textarea class="form-control" rows="2" disabled>{{ producto.ProDescripcion }}</textarea>
+                </div>
+
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    Esta acción no se puede deshacer. El producto será borrado permanentemente de la base de datos.
+                </div>
+
+                <hr>
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Eliminar Definitivamente
+                </button>
+                <a href="{{ url_for('productos.productos_index') }}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
